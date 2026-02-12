@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -11,6 +11,7 @@ import llmConfig from './config/llm.config.impl';
 import { User } from './entities/user.entity';
 import { Project } from './entities/project.entity';
 import { Task } from './entities/task.entity';
+import { AuthModule } from './auth/auth.module';
 
 @Module({
   imports: [
@@ -20,20 +21,22 @@ import { Task } from './entities/task.entity';
       envFilePath: '.env',
     }),
     TypeOrmModule.forRootAsync({
-      imports: [ConfigModule],
-      useFactory: (config) => ({
-        type: config.get('database.type'),
-        host: config.get('database.host'),
-        port: config.get('database.port'),
-        username: config.get('database.username'),
-        password: config.get('database.password'),
-        database: config.get('database.database'),
-        entities: [User, Project, Task],
-        synchronize: config.get('database.synchronize'),
-        logging: config.get('database.logging'),
-      }),
-      inject: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: async (configService: ConfigService): Promise<any> => {
+        return {
+          type: configService.get('database.type'),
+          host: configService.get('database.host'),
+          port: configService.get('database.port'),
+          username: configService.get('database.username'),
+          password: configService.get('database.password'),
+          database: configService.get('database.database'),
+          entities: [User, Project, Task],
+          synchronize: configService.get('database.synchronize'),
+          logging: configService.get('database.logging'),
+        };
+      },
     }),
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
