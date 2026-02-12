@@ -12,6 +12,9 @@ import { User } from './entities/user.entity';
 import { Project } from './entities/project.entity';
 import { Task } from './entities/task.entity';
 import { AuthModule } from './auth/auth.module';
+import { ProjectsModule } from './projects/projects.module';
+import { TasksModule } from './tasks/tasks.module';
+import { AnalyticsModule } from './analytics/analytics.module';
 
 @Module({
   imports: [
@@ -37,6 +40,9 @@ import { AuthModule } from './auth/auth.module';
       },
     }),
     AuthModule,
+    ProjectsModule,
+    TasksModule,
+    AnalyticsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

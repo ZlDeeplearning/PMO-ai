@@ -24,6 +24,9 @@ const user_entity_1 = require("./entities/user.entity");
 const project_entity_1 = require("./entities/project.entity");
 const task_entity_1 = require("./entities/task.entity");
 const auth_module_1 = require("./auth/auth.module");
+const projects_module_1 = require("./projects/projects.module");
+const tasks_module_1 = require("./tasks/tasks.module");
+const analytics_module_1 = require("./analytics/analytics.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -52,6 +55,9 @@ exports.AppModule = AppModule = __decorate([
                 },
             }),
             auth_module_1.AuthModule,
+            projects_module_1.ProjectsModule,
+            tasks_module_1.TasksModule,
+            analytics_module_1.AnalyticsModule,
         ],
         controllers: [app_controller_1.AppController],
         providers: [app_service_1.AppService],
